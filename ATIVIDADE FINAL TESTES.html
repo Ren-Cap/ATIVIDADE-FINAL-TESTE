@@ -1,0 +1,151 @@
+<html>
+
+<head>
+    <title>Calculadora de Área de um Retângulo</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            text-align: center;
+        }
+
+        .inputs {
+            margin-bottom: 10px;
+        }
+
+        .inputs input {
+            margin: 0 5px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        /* Usei Ia pra fazer o quadrado com o meu nome artístico dentro */
+        .name-box {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            border: 1px solid black;
+            padding: 5px;
+            background-color: white;
+        }
+
+        /* Usei Ia pra fazer o quadrado ilustrativo pra deixar a calculadora bonita */
+        /* Container para o quadrado ilustrativo */
+        .visual-container {
+            position: relative;
+            margin: 10px auto;
+            width: 100px;
+        }
+
+        /* Quadrado ilustrativo */
+        .visual {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border: 2px solid black;
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Label da base abaixo do quadrado */
+        .base-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+        }
+
+        /* Label da altura ao lado do quadrado */
+        .height-label {
+            position: absolute;
+            top: 50%;
+            right: -70px;
+            transform: translateY(-50%);
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Calculadora de Área de um Retângulo</h1>
+        <p>Calcule a área de um retângulo.</p>
+
+        <div class="inputs">
+            <input id="base" type="number" placeholder="Base">
+            <input id="altura" type="number" placeholder="Altura">
+            <input id="esperado" type="number" placeholder="Resultado esperado">
+        </div>
+
+        <div class="buttons">
+            <button onclick="calcularArea()">Calcular a Área do Retângulo</button>
+            <button onclick="testarCalcularArea()">Testar o Cálculo da Área</button>
+        </div>
+
+        <div id="resultado">O resultado aparecerá aqui</div>
+
+        <!-- Container do quadrado ilustrativo -->
+        <div class="visual-container">
+            <!-- Quadrado ilustrativo -->
+            <div id="visual" class="visual"></div>
+            <!-- Label da base -->
+            <span class="base-label">Base: <span id="base-val">0</span></span>
+            <!-- Label da altura -->
+            <span class="height-label">Altura: <span id="height-val">0</span></span>
+        </div>
+    </div>
+
+    <div class="name-box">Desenvolvido por: RenCap</div>
+
+    <script>
+        /* Botão Calcular Área */
+        function calcularArea() {
+            if (!document.getElementById("base").value.trim() || !document.getElementById("altura").value.trim()) {
+                alert("Digite algum número para base e altura!");
+                return;
+            }
+            let base = parseFloat(document.getElementById("base").value) || 0;
+            let altura = parseFloat(document.getElementById("altura").value) || 0;
+            let area = base * altura;
+            document.getElementById("resultado").innerHTML = area;
+            /* Atualizar o valor da base no label */
+            document.getElementById("base-val").innerHTML = base;
+            /* Atualizar o valor da altura no label */
+            document.getElementById("height-val").innerHTML = altura;
+        }
+
+        /* Botão Testar Calcular Área ;) */
+        function testarCalcularArea() {
+            calcularArea();
+            if (!document.getElementById("esperado").value.trim()) {
+                alert("Insira um resultado esperado para testar o cálculo da área");
+                return;
+            }
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Cálculo da área falhou!!!!!!");
+            } else {
+                alert("Cálculo da área funcionou :3");
+            }
+        }
+    </script>
+</body>
+
+</html>
